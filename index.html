@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app83-return-input-validation</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 48px;
+    }
+    input, button {
+      padding: 10px 12px;
+      font-size: 16px;
+      margin: 6px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>app83-return-input-validation ✅⚠️</h1>
+  <p>入力チェックを関数にまとめて、結果を表示します</p>
+
+  <input id="nameInput" type="text" placeholder="名前を入力" />
+  <input id="ageInput" type="text" placeholder="年齢を入力（数値）" />
+  <button id="btn">実行</button>
+  <p id="result">👉 結果がここに出ます</p>
+
+  <script>
+    // ==================================================
+    // app83-return-input-validation / script
+    // 目的：入力チェックを関数にまとめる
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    // TODO: 名前欄, 年齢欄, ボタン, 結果表示を参照する
+    const nameInputEl = document.getElementById('nameInput');
+    const ageInputEl = document.getElementById('ageInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義（入力チェック用） ---------------------------*/
+    // TODO: 引数を2つ受け取り、チェック結果の文字列を返す
+    // - 名前が空 → "⚠️ 名前を入力してください"
+    // - 年齢が空 → "⚠️ 年齢を入力してください"
+    // - 年齢が数値でない → "⚠️ 年齢は数値で入力してください"
+    // - OK → ""（エラーなし）
+    const checkFunc = (checkNameValue, checkAgeValue) => {
+      if (checkNameValue === '' && checkAgeValue === '') {
+        return "⚠️ 名前と年齢を入力してください。";
+      }
+      if (checkNameValue === '') {
+        return "⚠️ 名前を入力してください。";
+      }
+      if (checkAgeValue === '') {
+        return "⚠️ 年齢を入力してください。";
+      }
+      if (isNaN(Number(checkAgeValue))) {
+        return "🔢 年齢は数値で入力してください。";
+      }
+      return ""; // エラーなし
+    };
+
+    /*---- 関数定義（成功メッセージ用） ---------------------------*/
+    // TODO: 引数を2つ受け取り、「◯◯さんは△△歳です」と返す
+    const successFunc = (nameValue, ageValue) => {
+      if (Number(ageValue) <= 19) {
+        return `🍭 【${nameValue}】さんは未成年です。`;
+      } else {
+        return `🍺 【${nameValue}】さんは成人です。`;
+      }
+    };
+
+    /*---- メイン処理 ---------------------------*/
+      const mainFunc = () => {
+      // TODO: 入力値を取得
+      const inputNameValue = nameInputEl.value;
+      const inputAgeValue = ageInputEl.value;
+
+      // TODO: 入力チェック関数を呼ぶ
+      const callCheckValue = checkFunc(inputNameValue, inputAgeValue);
+
+      // TODO: 戻り値がエラーならエラーメッセージを表示
+      if (callCheckValue !== '') {
+        resultEl.textContent = callCheckValue;
+        return checkFunc;
+      } else {
+        // TODO: エラーがなければ成功メッセージ関数を呼んで表示
+        const messageValue = successFunc(inputNameValue, inputAgeValue);
+        resultEl.textContent = messageValue;
+      }
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたらメイン処理を実行
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
